@@ -15,6 +15,7 @@
 |---|---|
 | 何を作るか・前提・やらないこと | [`docs/AI_PROJECT_CONTEXT.md`](docs/AI_PROJECT_CONTEXT.md) |
 | 作業の進め方（Issue → PR → 報告） | [`docs/AI_WORKFLOW.md`](docs/AI_WORKFLOW.md) |
+| 無人実行（定期タスク）の進め方 | [`docs/AI_UNATTENDED.md`](docs/AI_UNATTENDED.md) |
 | コードの書き方 | [`docs/AI_CODING_STANDARDS.md`](docs/AI_CODING_STANDARDS.md) |
 | ブランチ・コミット・PR・CI | [`docs/AI_GIT_WORKFLOW.md`](docs/AI_GIT_WORKFLOW.md) |
 | セッションの始め方・終わり方・引き継ぎ | [`docs/AI_SESSION_GUIDE.md`](docs/AI_SESSION_GUIDE.md) |
@@ -49,6 +50,7 @@
 9. **やらないこと（スコープ外）に手を広げない。** 必要そうなら Issue にして提案する → [AI_PROJECT_CONTEXT §4](docs/AI_PROJECT_CONTEXT.md)
 10. **区切りで止まって報告する。** 区切りの単位: {{CHECKPOINT_UNIT}}（例: Epic 1つ / マージ 10 件 / リリース1つ）→ [AI_WORKFLOW §6](docs/AI_WORKFLOW.md)
 11. **セッションを終える前に `docs/PROGRESS.md` を更新する。** 会話の中で決めたことは会話の外（docs）に残す → [AI_SESSION_GUIDE](docs/AI_SESSION_GUIDE.md)
+12. **無人実行（人が見ていない定期実行）では止まらずに仮決めして進める。** 仮決めは未決定事項（Q1, Q2…）として issue の `## 設計` コメントと PR に残し、戻せる変更は CI が通ればマージ、戻せないものだけ `needs-confirm` で止める。人が見ている通常のセッションでは 4・10 のとおり止まって確認する → [AI_UNATTENDED](docs/AI_UNATTENDED.md)
 
 ## 4. コマンド
 

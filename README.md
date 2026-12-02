@@ -38,6 +38,7 @@ Claude Code・GitHub Copilot・Cursor・Gemini・Cline・Roo Code など、複�
 │   ├── AI_CODING_STANDARDS.md         コードの書き方（共通の原則 + 言語ごとの欄）
 │   ├── AI_GIT_WORKFLOW.md             ブランチ・Conventional Commits・PR・CI・リポジトリ設定
 │   ├── AI_SESSION_GUIDE.md            セッションの区切り方・読む順番・引き継ぎ
+│   ├── AI_UNATTENDED.md               無人実行（定期タスク）: 仮決めして最後まで進める・回答の反映
 │   ├── PROJECT_BOOTSTRAP_CHECKLIST.md 導入の手順（人と AI の分担つき）
 │   ├── PROGRESS.md                    進み具合（セッションをまたぐ引き継ぎのメモ）
 │   ├── TROUBLESHOOTING.md             困ったときの手順書（症状 → 原因 → 見る場所）
@@ -136,6 +137,7 @@ Claude Code・GitHub Copilot・Cursor・Gemini・Cline・Roo Code など、複�
 | 環境の設定を変えたら新しいセッション | 設定はセッション開始時に読まれ、会話を空にしても反映されない | AI_SESSION_GUIDE §1 |
 | 確かめたこと / 確かめられなかったことを分けて報告 | 推測の「動きます」を防ぐ | AGENTS §2・PR テンプレート |
 | 依存は公開から2週間以上たった版、Action はハッシュで固定 | 出たばかりの版の不具合・乗っ取りを避ける | AI_CODING_STANDARDS §6・dependabot.yml |
+| 無人実行では止まらずに仮決めし、未決定事項（Q1, Q2…）に残す。戻せる変更はマージ、戻せないものだけ止める | 人が見ていない定期実行が確認待ちで止まらない。人はあとで「Q1: B」と答えるだけ | AI_UNATTENDED・AI_SESSION_GUIDE §8 |
 | 「気をつけること（過去につまずいた点）」を AGENTS に追記 | 同じ失敗を次のセッションでも繰り返さない | AGENTS §6 |
 | CI のファイルを入れた最初の PR は手でマージしてから必須チェックを設定 | 先に必須にするとどの PR もマージできなくなる | BOOTSTRAP §3〜§4 |
 
