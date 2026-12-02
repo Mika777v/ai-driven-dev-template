@@ -1,6 +1,7 @@
 # ラベル定義の正本。main に push されると .github/workflows/labels.yml が同期する。
 # ここに無いラベルは同期のときに消える（GitHub の既定のラベルも含む）。
 # area:* はプロジェクトのディレクトリに合わせて書き換える。
+# 自動実行（Claude の定期タスク）を使わないなら、末尾の「自動実行」の節は消してよい。
 
 # type
 - name: "type:epic"
@@ -50,7 +51,7 @@
 # status
 - name: "needs-confirm"
   color: "F9D0C4"
-  description: "人の確認が必要（自動マージしない）"
+  description: "人の確認が必要（PR を自動マージしない）"
 - name: "blocked"
   color: "000000"
   description: "他の作業・人の作業待ち"
@@ -60,3 +61,35 @@
 - name: "dependencies"
   color: "0366D6"
   description: "依存関係の更新"
+
+# 自動実行（Claude の定期タスクが issue を自動で消化する運用）
+# - claude-auto      : 自動実行のキューに積む。付いている open の issue を、優先度（P0〜P3）→ 古い順に1件ずつ扱う
+# - claude-working   : 自動実行が作業中（二重に触らないための印。終わると外す）
+# - claude-blocked   : 権限不足・外部の情報が無いなどで、自動実行が進められない（キューから外れる）
+# - needs-decision   : 仮決めした未決定事項があり、オーナーの回答待ち（PR はマージ済みのことがある）
+# - phase:*          : 設計 → 実装 → テストの途中の工程。次の回はこの工程から再開する
+# 使い分け:
+# - needs-confirm は「この PR を自動マージしない（戻せない変更なので人が確かめてからマージ）」
+#   needs-decision は「マージはしたが、仮に決めたことへの回答を待っている（回答に合わせて修正の PR を出す）」
+# - blocked は「人や他の作業を待っている」。claude-blocked は「自動実行では進められない」（人が手で進める・直すと外す）
+- name: "claude-auto"
+  color: "8B5CF6"
+  description: "自動実行のキューに積む"
+- name: "claude-working"
+  color: "C4B5FD"
+  description: "自動実行が作業中"
+- name: "claude-blocked"
+  color: "4C1D95"
+  description: "自動実行では進められない（権限不足など）"
+- name: "needs-decision"
+  color: "F472B6"
+  description: "仮決めした未決定事項があり、オーナーの回答待ち"
+- name: "phase:design"
+  color: "BFDBFE"
+  description: "自動実行の工程: 設計"
+- name: "phase:impl"
+  color: "93C5FD"
+  description: "自動実行の工程: 実装"
+- name: "phase:test"
+  color: "60A5FA"
+  description: "自動実行の工程: テスト"

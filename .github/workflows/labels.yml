@@ -9,7 +9,10 @@ on:
       - .github/workflows/labels.yml
   workflow_dispatch:
 
+# permissions を書くと、書いていない権限は none になる。
+# contents: read が無いと、Private リポジトリで actions/checkout が「Repository not found」で失敗する
 permissions:
+  contents: read
   issues: write
 
 jobs:

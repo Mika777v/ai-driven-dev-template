@@ -46,6 +46,7 @@
 | 症状 | 考えられる原因 | 見る場所・対処 |
 |---|---|---|
 | {{CI_SYMPTOM}} | | |
+| `labels` ワークフローの `actions/checkout` が `Repository not found` で失敗し、ラベルが同期されない（Private リポジトリ） | workflow の `permissions` に `contents: read` が無い（`permissions` を書くと、書いていない権限は無しになる） | `.github/workflows/labels.yml` の `permissions` に `contents: read` を足す（このテンプレートは足し済み） |
 
 ## 起きたことの記録
 

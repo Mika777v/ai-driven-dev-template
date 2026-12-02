@@ -91,7 +91,7 @@ REPO={{OWNER}}/{{REPO}} bash scripts/github/setup-repo.sh
   - [ ] Require a pull request before merging（承認数: 個人なら `0`、チームなら `1`。Allowed merge methods は `Squash` だけ）
   - [ ] Require status checks to pass → `ci-ok` と `conventional-commits` を追加
 - [ ] **Settings → Actions → General → Workflow permissions**
-  - [ ] ラベルの同期に書き込みが要る（`labels.yml` は `issues: write` を指定済み）
+  - [ ] ラベルの同期に書き込みが要る（`labels.yml` は `contents: read` と `issues: write` を指定済み。Private リポジトリでは `contents: read` が無いと checkout が失敗する）
   - [ ] release-please を使うなら「Allow GitHub Actions to create and approve pull requests」にチェック
 - [ ] **Settings → Code security**: Dependabot alerts・Secret scanning・Push protection を有効にする
 - [ ] Actions の画面で `labels` ワークフローを手動で1回動かし、ラベルをそろえる
