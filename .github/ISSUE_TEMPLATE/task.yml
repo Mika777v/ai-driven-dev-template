@@ -18,6 +18,17 @@ body:
     validations:
       required: true
   - type: textarea
+    id: decided
+    attributes:
+      label: 決めたこと
+      description: 人が決めた内容。AI はこれを仮決めの対象にせず、そのまま従う（docs/AI_UNATTENDED.md §1）
+  - type: textarea
+    id: depends
+    attributes:
+      label: 依存
+      description: 先にマージされている必要がある issue（別リポジトリなら owner/repo#番号）。その PR が未マージなら、無人実行はこの issue を飛ばす（docs/AI_UNATTENDED.md §4）
+      placeholder: "- #12"
+  - type: textarea
     id: acceptance
     attributes:
       label: 受け入れ条件
