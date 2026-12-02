@@ -46,7 +46,7 @@ Claude Code・GitHub Copilot・Cursor・Gemini・Cline・Roo Code など、複�
 ├── .github/
 │   ├── pull_request_template.md       「確認が必要な項目」「確かめたこと/確かめられなかったこと」つき
 │   ├── ISSUE_TEMPLATE/                epic / task / bug / spike / config
-│   ├── labels.yml                     ラベルの正本（type・area・priority・needs-confirm）
+│   ├── labels.yml                     ラベルの正本（type・area・priority・status・自動実行）
 │   ├── dependabot.yml                 公開から14日たった版だけ提案（cooldown）
 │   └── workflows/
 │       ├── ci.yml                     scripts/check.sh を実行 + ゲートジョブ ci-ok
