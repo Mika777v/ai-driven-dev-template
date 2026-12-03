@@ -31,6 +31,8 @@ Claude Code・GitHub Copilot・Cursor・Gemini・Cline・Roo Code など、複�
 ├── .cursor/rules/agents.mdc           Cursor        → AGENTS.md を指す
 ├── .clinerules/00-agents.md           Cline         → AGENTS.md を指す
 ├── .roo/rules/00-agents.md            Roo Code      → AGENTS.md を指す
+├── .claude/agents/                    Claude Code のサブエージェント（5つの役割）→ docs/agents/ を指す
+├── .github/agents/                    GitHub Copilot のカスタムエージェント（同じ5つ）→ docs/agents/ を指す
 │
 ├── docs/
 │   ├── AI_PROJECT_CONTEXT.md          何を作るか・やらないこと・前提（ほぼ全部差し替え）
@@ -43,6 +45,8 @@ Claude Code・GitHub Copilot・Cursor・Gemini・Cline・Roo Code など、複�
 │   ├── PROGRESS.md                    進み具合（セッションをまたぐ引き継ぎのメモ）
 │   ├── AI_DESIGN.md                   設計の書き方: 作業ごとの設計（issue）・システムの設計書・ADR の使い分け
 │   ├── TROUBLESHOOTING.md             困ったときの手順書（症状 → 原因 → 見る場所）
+│   ├── agents/                        役割別エージェントの正本: README（役割の一覧・流れ・戻し先・受け渡し）、
+│   │                                  planner / investigator / judge / designer / reviewer
 │   ├── adr/                           設計判断の記録（README・テンプレート）
 │   └── spec/                          システムの設計書（常に最新）: 概要・機能一覧・業務の決まり・非機能、
 │                                      screens/ tables/ api/ files/（一覧 + 1件1ファイル。ID で辿る）

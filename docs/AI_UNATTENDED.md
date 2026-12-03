@@ -58,6 +58,7 @@
 7. **マージ**: §7 に従う
 8. issue の後始末（§10）
 
+- 役割別エージェントの定義（[`docs/agents/`](agents/README.md)）があれば、上の 2〜5 は、その流れ（planner → 必要なら investigator・judge → designer → 工程ごとの reviewer）で進める。仮決めは judge が Q 番号で残し、reviewer の指摘が2回で収まらなければ PR の「確認してほしい点」に回して先へ進む
 - 作業が長くなりすぎるときは、工程の区切りで止め、次の工程のラベル（`phase:impl`・`phase:test`）を付けて次の回に回す
 - 調査・提案だけの issue は、結果を issue のコメント（長ければ md を置いた PR）にまとめて終える。工程ラベルは使わない
 
