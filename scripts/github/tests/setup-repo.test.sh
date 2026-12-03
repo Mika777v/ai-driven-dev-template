@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC2317  # has・hasnt・said・not_said は check から間接に呼ぶ
+# has・hasnt・said・not_said は check から間接に呼ぶので、到達しない（SC2317）とみなされないようにする
+# shellcheck disable=SC2317
 # scripts/github/setup-repo.sh のテスト。本物の GitHub には当てず、偽の gh（PATH の先頭に置く）で動かす。
 # 偽の gh は呼ばれた引数と標準入力を $FAKE_LOG に残し、環境変数で応答を切り替える:
 #   FAKE_PRIVATE=true|false     リポジトリが Private か
