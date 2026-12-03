@@ -7,7 +7,7 @@
 #   bash scripts/find-placeholders.sh
 set -uo pipefail
 
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 
 PATTERN='\{\{[A-Z0-9_]+\}\}'
 
