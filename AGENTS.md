@@ -21,6 +21,7 @@
 | セッションの始め方・終わり方・引き継ぎ | [`docs/AI_SESSION_GUIDE.md`](docs/AI_SESSION_GUIDE.md) |
 | いまの進み具合・次にやること | [`docs/PROGRESS.md`](docs/PROGRESS.md) |
 | 設計の書き方（作業ごとの設計・システムの設計書・ADR の使い分け） | [`docs/AI_DESIGN.md`](docs/AI_DESIGN.md) |
+| 役割別エージェント（planner・investigator・judge・designer・reviewer）と、issue の進め方の流れ | [`docs/agents/`](docs/agents/README.md)（正本。`.claude/agents/`・`.github/agents/` はここを指すだけ） |
 | システムの設計書（構成・機能・業務の決まり・画面・テーブル・API・ファイル） | [`docs/spec/`](docs/spec/README.md) |
 | 過去の設計判断 | [`docs/adr/`](docs/adr/README.md) |
 | 困ったとき（症状 → 原因 → 見る場所） | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) |
