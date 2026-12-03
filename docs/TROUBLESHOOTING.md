@@ -46,6 +46,9 @@
 | 症状 | 考えられる原因 | 見る場所・対処 |
 |---|---|---|
 | {{CI_SYMPTOM}} | | |
+| `setup-repo.sh` が「Private・GitHub 無料プランのため、ルールセット（既定ブランチの保護）を飛ばした」と警告する | GitHub の無料プランでは、Private リポジトリでルールセットが使えない | 想定どおり（ほかの設定は済んでいる）。代わりの守りは `docs/AI_GIT_WORKFLOW.md` §8「Private・無料プランのとき」 |
+| `setup-repo.sh` が「ルールセットの設定に失敗しました」で止まる | Public なのに 403（管理者でないアカウントでログインしている・Codespaces の GITHUB_TOKEN を使っている）・GitHub の障害 | `gh auth status` でアカウントを見る。Codespaces なら `--codespace` を付ける。`scripts/github/setup-repo.sh` の `ruleset_api` |
+| PR の画面に「Enable auto-merge」が出ない | Private・無料プランでは自動マージが使えない。または `setup-repo.sh` をまだ流していない | CI が通ってから手でスカッシュでマージする（`docs/AI_GIT_WORKFLOW.md` §8） |
 | `labels` ワークフローの `actions/checkout` が `Repository not found` で失敗し、ラベルが同期されない（Private リポジトリ） | workflow の `permissions` に `contents: read` が無い（`permissions` を書くと、書いていない権限は無しになる） | `.github/workflows/labels.yml` の `permissions` に `contents: read` を足す（このテンプレートは足し済み） |
 
 ## 起きたことの記録

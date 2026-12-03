@@ -57,7 +57,7 @@ Claude Code・GitHub Copilot・Cursor・Gemini・Cline・Roo Code など、複�
 ├── scripts/
 │   ├── check.sh                       PR 前の確認（型・lint・テスト）を1本に
 │   ├── find-placeholders.sh           差し替え漏れ {{...}} を探す
-│   └── github/setup-repo.sh           スカッシュだけ・自動マージ・ルールセットを API で設定
+│   └── github/setup-repo.sh           スカッシュだけ・自動マージ・ルールセットを API で設定（Private・無料プランではルールセットを飛ばす）
 │
 └── tools/errnav/                      IDE に依存しない障害解析ツール（Bash）
     ├── bin/errnav                     ログ検出・エラー抽出・発生箇所・トレース・ソースジャンプ・
