@@ -119,6 +119,21 @@ scope（省略可）: {{SCOPES}}（例: `api` `ui` `db` `docs` `ci` `deps`）。
 | マージ後のブランチ | 自動で消す |
 | ルールセット（既定ブランチ） | PR 必須（承認数 {{REQUIRED_APPROVALS}}）・必須チェック `ci-ok` `conventional-commits`・force push 禁止・削除禁止・直線の履歴 |
 
+- マージコミットも使うプロジェクト（`git subtree` の取り込みなど）は `--allow-merge-commit` を付ける。マージコミットも許し、直線の履歴は求めない
+- ルールセットを設定しないときは `--skip-ruleset`
+
+### Private・無料プランのとき
+
+GitHub の無料プランでは、Private リポジトリで **ルールセット（既定ブランチの保護）と自動マージ（auto-merge）が使えない**。`setup-repo.sh` はルールセットを警告付きで飛ばし、マージの方式と脆弱性の通知だけを設定する。そのため、GitHub は次のことを止めてくれない。代わりに運用で守る:
+
+| GitHub が止めないこと | 代わりの守り |
+|---|---|
+| `{{DEFAULT_BRANCH}}` への直接の push・force push | AI も人も直接 push しない（§3・AGENTS.md §3）。変更は必ず PR を通す |
+| CI が落ちたままのマージ | 自動マージの予約の代わりに、CI（`ci-ok`・`conventional-commits`）が通ったのを確かめてから、スカッシュでマージする（`gh api -X PUT repos/<owner>/<repo>/pulls/<番号>/merge -f merge_method=squash`）。無人実行の手順も同じ（[AI_UNATTENDED.md](AI_UNATTENDED.md)） |
+| 確認が必要な PR のマージ | §5 のとおり、戻せないもの（公開・リリース・認証・データが消える変更など）は人が確かめてからマージする |
+
+Public にするか、GitHub Pro（個人）・Team（組織）にすると、ルールセットと自動マージが使える。そのときは `setup-repo.sh` をもう一度実行する（何度実行しても同じ状態になる）。
+
 ## 9. リリース（任意）
 
 - タグ・リリースは人が決める（§5）。SemVer（`vX.Y.Z`）を使い、`0.x` の間は minor をマイルストーンの到達に合わせると読みやすい

@@ -20,6 +20,16 @@ if [ -f tools/errnav/tests/run.sh ]; then
   bash tools/errnav/tests/run.sh
 fi
 
+# 同梱のシェル（scripts/）の文法と、リポジトリ設定のスクリプトのテスト
+echo "==> scripts/ のシェルの確認"
+while IFS= read -r f; do bash -n "$f"; done < <(find scripts -name '*.sh' -type f)
+if command -v shellcheck >/dev/null 2>&1; then
+  find scripts -name '*.sh' -type f -print0 | xargs -0 shellcheck
+else
+  echo "    （shellcheck が無いので文法の確認だけ）"
+fi
+bash scripts/github/tests/setup-repo.test.sh
+
 echo "==> markdown の差し替え漏れ（{{...}}）の確認"
 # テンプレートのままの値が残っていても CI は落とさない。導入が終わったら、下の行の "|| true" を消して必須にする
 bash scripts/find-placeholders.sh || true

@@ -78,6 +78,9 @@ gh auth login
 REPO={{OWNER}}/{{REPO}} bash scripts/github/setup-repo.sh
 ```
 
+- マージコミットも使うプロジェクト（`git subtree` で別のリポジトリを取り込むなど）は `--allow-merge-commit` を付ける
+- **Private で GitHub 無料プラン**のときは、ルールセット（既定ブランチの保護）と自動マージが GitHub の制限で使えない。スクリプトはルールセットを警告付きで飛ばし、ほかの設定は最後まで行う（終了コード 0）。代わりの守りは [`AI_GIT_WORKFLOW.md`](AI_GIT_WORKFLOW.md) §8 の「Private・無料プランのとき」。下の画面の手順の Rulesets・auto-merge も飛ばしてよい
+
 画面で設定する場合:
 
 - [ ] **Settings → General → Pull Requests**
@@ -98,8 +101,8 @@ REPO={{OWNER}}/{{REPO}} bash scripts/github/setup-repo.sh
 
 確かめ方:
 
-- [ ] Rulesets に `main-protection` があり Active になっている
-- [ ] 次の PR の画面に「Enable auto-merge」のボタンが出る
+- [ ] Rulesets に `main-protection` があり Active になっている（Private・無料プランでは作れないので飛ばす）
+- [ ] 次の PR の画面に「Enable auto-merge」のボタンが出る（Private・無料プランでは出ない）
 
 ## 5. AI ツールの設定（人）
 
