@@ -30,5 +30,6 @@ Closes #
 - [ ] `docs/AI_PROJECT_CONTEXT.md` のスコープ・やらないことと食い違っていない
 - [ ] 後から変えにくいこと（DB の作り直し・データの移し方・方式の選択など）を決めたなら、ADR を書いた
 - [ ] 画面のメッセージ・API のエラー・起動のログを変えたなら、`docs/TROUBLESHOOTING.md` を直した
+- [ ] 画面・テーブル・API・ファイル・業務の決まりを変えたなら、`docs/spec/` を直した（docs/AI_DESIGN.md §5）
 - [ ] 文書（docs/・PROGRESS）を更新した（必要な場合）
 - [ ] 秘密情報・個人情報を含んでいない
