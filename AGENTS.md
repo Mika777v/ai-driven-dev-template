@@ -20,6 +20,8 @@
 | ブランチ・コミット・PR・CI | [`docs/AI_GIT_WORKFLOW.md`](docs/AI_GIT_WORKFLOW.md) |
 | セッションの始め方・終わり方・引き継ぎ | [`docs/AI_SESSION_GUIDE.md`](docs/AI_SESSION_GUIDE.md) |
 | いまの進み具合・次にやること | [`docs/PROGRESS.md`](docs/PROGRESS.md) |
+| 設計の書き方（作業ごとの設計・システムの設計書・ADR の使い分け） | [`docs/AI_DESIGN.md`](docs/AI_DESIGN.md) |
+| システムの設計書（構成・機能・業務の決まり・画面・テーブル・API・ファイル） | [`docs/spec/`](docs/spec/README.md) |
 | 過去の設計判断 | [`docs/adr/`](docs/adr/README.md) |
 | 困ったとき（症状 → 原因 → 見る場所） | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) |
 | 不具合の調べ方・再現の確かめ方 | [`tools/errnav/README.md`](tools/errnav/README.md)（`tools/errnav/bin/errnav show latest`・`context`・`repro`）。まず errnav を使い、取れないとき（知らない形のログ・エラーの出ない不具合）は自分で grep などで調べてよい |
@@ -46,6 +48,7 @@
 5. **PR を出す前に、手元で `{{CHECK_COMMAND}}` を通す。** CI が落ちたら原因を直す。テストを消す・飛ばす・弱めることで通さない
 6. **後から変えにくいことを決めたら ADR を書く。** DB の作り直し・データの移し方・方式や外部サービスの選択など。PR の本文の「自分で決めたこと」だけで済ませない → [docs/adr/](docs/adr/README.md)
 7. **画面のメッセージ・API のエラー（ステータス）・起動のログを足す・変えたら、同じ PR で [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) も直す。** 困ったことの原因が分かったら、「起きたことの記録」と表に足す
+   - **画面・テーブル・API・ファイル・業務の決まりを変えたら、同じ PR で [`docs/spec/`](docs/spec/README.md) の該当箇所も直す。** 作業ごとの設計は issue の `## 設計` コメントに書く → [AI_DESIGN](docs/AI_DESIGN.md)
 8. **秘密情報（API キー・パスワード・個人情報）をコミットしない。** 見つけたら作業を止めて報告する
 9. **やらないこと（スコープ外）に手を広げない。** 必要そうなら Issue にして提案する → [AI_PROJECT_CONTEXT §4](docs/AI_PROJECT_CONTEXT.md)
 10. **区切りで止まって報告する。** 区切りの単位: {{CHECKPOINT_UNIT}}（例: Epic 1つ / マージ 10 件 / リリース1つ）→ [AI_WORKFLOW §6](docs/AI_WORKFLOW.md)

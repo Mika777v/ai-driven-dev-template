@@ -41,8 +41,11 @@ Claude Code・GitHub Copilot・Cursor・Gemini・Cline・Roo Code など、複�
 │   ├── AI_UNATTENDED.md               無人実行（定期タスク）: 仮決めして最後まで進める・回答の反映
 │   ├── PROJECT_BOOTSTRAP_CHECKLIST.md 導入の手順（人と AI の分担つき）
 │   ├── PROGRESS.md                    進み具合（セッションをまたぐ引き継ぎのメモ）
+│   ├── AI_DESIGN.md                   設計の書き方: 作業ごとの設計（issue）・システムの設計書・ADR の使い分け
 │   ├── TROUBLESHOOTING.md             困ったときの手順書（症状 → 原因 → 見る場所）
-│   └── adr/                           設計判断の記録（README・テンプレート）
+│   ├── adr/                           設計判断の記録（README・テンプレート）
+│   └── spec/                          システムの設計書（常に最新）: 概要・機能一覧・業務の決まり・非機能、
+│                                      screens/ tables/ api/ files/（一覧 + 1件1ファイル。ID で辿る）
 │
 ├── .github/
 │   ├── pull_request_template.md       「確認が必要な項目」「確かめたこと/確かめられなかったこと」つき
@@ -74,6 +77,7 @@ Claude Code・GitHub Copilot・Cursor・Gemini・Cline・Roo Code など、複�
 | ルール（どう進めるか） | `AGENTS.md`・`docs/AI_*.md` | まれ | 人が確認する |
 | 前提（何を作るか） | `docs/AI_PROJECT_CONTEXT.md` | ときどき | 人が確認する |
 | 判断の理由 | `docs/adr/` | 判断のたび | 人が確認する |
+| 今のシステムの形 | `docs/spec/` | 画面・テーブル・API・ファイル・業務の決まりを変える PR ごと | 業務の決まりは人が確認する |
 | 状態（いまどこか） | `docs/PROGRESS.md`・Issue | セッションごと | AI が更新してよい |
 
 **ルールの正本は `AGENTS.md` の1か所だけ**にし、ツールごとのファイル（`CLAUDE.md` など）は「`AGENTS.md` を読む」と書くだけにしています。ツールごとに書き分けると、ツールによって守るルールが食い違うためです。
