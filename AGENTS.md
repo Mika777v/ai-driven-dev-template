@@ -16,6 +16,7 @@
 | 何を作るか・前提・やらないこと | [`docs/AI_PROJECT_CONTEXT.md`](docs/AI_PROJECT_CONTEXT.md) |
 | 作業の進め方（Issue → PR → 報告） | [`docs/AI_WORKFLOW.md`](docs/AI_WORKFLOW.md) |
 | 無人実行（定期タスク）の進め方 | [`docs/AI_UNATTENDED.md`](docs/AI_UNATTENDED.md) |
+| 無人実行の仮決めに人が答える | [`docs/AI_DECIDE.md`](docs/AI_DECIDE.md)（Claude Code ではスキル `decide`） |
 | コードの書き方 | [`docs/AI_CODING_STANDARDS.md`](docs/AI_CODING_STANDARDS.md) |
 | ブランチ・コミット・PR・CI | [`docs/AI_GIT_WORKFLOW.md`](docs/AI_GIT_WORKFLOW.md) |
 | セッションの始め方・終わり方・引き継ぎ | [`docs/AI_SESSION_GUIDE.md`](docs/AI_SESSION_GUIDE.md) |
